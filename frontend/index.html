@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Internet Plan Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>Internet Service Provider</h1>
+        <p class="subtitle">Internet Plan Management System</p>
+
+        <div id="statusMessage" class="status-message" role="status" aria-live="polite"></div>
+
+        <div class="form-container">
+
+            <h2 id="formTitle">Add Internet Plan</h2>
+
+            <form id="planForm">
+
+                <input type="hidden" id="planId">
+
+                <label for="planName">Plan Name</label>
+                <input type="text" id="planName" placeholder="Enter plan name" required>
+
+                <label for="speedMbps">Speed (Mbps)</label>
+                <input type="number" id="speedMbps" placeholder="Enter speed" min="1" required>
+
+                <label for="monthlyPrice">Monthly Price</label>
+                <input type="number" id="monthlyPrice" placeholder="Enter monthly price" step="0.01" min="0.01" required>
+
+                <label for="dataLimitGB">Data Limit (GB)</label>
+                <input type="number" id="dataLimitGB" placeholder="Enter data limit" min="1" required>
+
+                <label for="validityDays">Validity (Days)</label>
+                <input type="number" id="validityDays" placeholder="Enter validity" min="1" required>
+
+                <label for="connectionType">Connection Type</label>
+                <select id="connectionType" required>
+                    <option value="">Select Connection</option>
+                    <option value="Fiber">Fiber</option>
+                    <option value="Broadband">Broadband</option>
+                    <option value="Wireless">Wireless</option>
+                </select>
+
+                <label for="isActive">Plan Status</label>
+                <select id="isActive" required>
+                    <option value="true">Active</option>
+                    <option value="false">Inactive</option>
+                </select>
+
+                <div class="buttons">
+                    <button type="submit" id="submitBtn">Add Plan</button>
+                    <button type="button" onclick="resetForm()" class="cancel">Clear</button>
+                </div>
+
+            </form>
+
+        </div>
+
+        <div class="search-container">
+
+            <h2>Search Plan</h2>
+
+            <input type="number" id="searchId" placeholder="Enter Plan ID" min="1">
+
+            <button type="button" onclick="searchPlan()">Search</button>
+            <button type="button" onclick="showAllPlans()">Show All Plans</button>
+
+        </div>
+
+        <h2 class="table-heading">Internet Plans</h2>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Plan Name</th>
+                        <th>Speed</th>
+                        <th>Price</th>
+                        <th>Data Limit</th>
+                        <th>Validity</th>
+                        <th>Connection</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="planTable">
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
